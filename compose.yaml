@@ -1,0 +1,15 @@
+services:
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - '9090:9090'
+    volumes:
+      - ./prometheus/prometheus-config.yml:/etc/prometheus/prometheus.yml:ro
+  loki:
+    image: grafana/loki
+    ports:
+      - '3100:3100'
+  grafana:
+    image: grafana/grafana-oss
+    ports:
+      - '3000:3000'
